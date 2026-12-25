@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restech.Id — Inovasi dan Masa Depan</title>
+    <meta name="description" content="Restech.Id: Ekosistem teknologi terpadu untuk edukasi digital, jual-beli HP & laptop berkualitas, serta layanan servis laptop profesional.">
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+
+    <!-- Open Graph (tampilan preview saat link dibagikan di WhatsApp/medsos) -->
+    <meta property="og:title" content="Restech.Id — Inovasi dan Masa Depan">
+    <meta property="og:description" content="Edukasi digital, jual-beli HP & laptop berkualitas, serta layanan servis laptop profesional.">
+    <meta property="og:image" content="banner-tech.jpeg">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --primary-hover: #7dd3fc;
+            --primary-dark: #0284c7;
+            --accent: #22d3ee;
+            --bg-dark: #09131b;
+            --surface: #10212e;
+            --surface-soft: #152b3b;
+            --border: rgba(56, 189, 248, 0.22);
+            --border-hover: rgba(56, 189, 248, 0.55);
+            --text: #f1f5f9;
+            --text-soft: #cbd5e1;
+            --text-muted: #94a3b8;
+            --danger: #f87171;
+            --success: #4ade80;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                radial-gradient(rgba(56, 189, 248, 0.04) 1px, var(--bg-dark) 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        [id] {
+            scroll-margin-top: 90px;
+        }
+
+        /* ===== NAVBAR (STICKY GLASSMORPHISM) ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(9, 19, 27, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(9, 19, 27, 0.92);
+            border-bottom-color: var(--border);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .nav-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .brand-text h1 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            line-height: 1.15;
+        }
+
+        .brand-text p {
+            font-size: 0.72rem;
+            color: var(--text-soft);
+            letter-spacing: 0.02em;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(16, 33, 46, 0.7);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 1.35rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-soft);
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: var(--text);
+            background: rgba(56, 189, 248, 0.12);
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            min-width: 220px;
+            background: #0f202d;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
+            flex-direction: column;
+            gap: 2px;
+            z-index: 1001;
+        }
+
+        .dropdown-menu::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+        }
+
+        .dropdown-menu li a {
+            padding: 9px 12px;
+            font-size: 0.88rem;
+            border-radius: 8px;
+            color: var(--text-soft);
+        }
+
+        .dropdown-menu li a:hover {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--primary);
+        }
+
+        @media (min-width: 769px) {
+            nav ul li.dropdown:hover > .dropdown-menu {
+                display: flex;
+            }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 130px 24px 80px;
+            background:
+                linear-gradient(180deg, rgba(9, 19, 27, 0.65) 0%, rgba(9, 19, 27, 0.78) 65%, var(--bg-dark) 100%),
+                url('banner-tech.jpeg') center / cover no-repeat;
+        }
+
+        .hero-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: clamp(2.1rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .hero h2 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: clamp(0.98rem, 2vw, 1.12rem);
+            color: var(--text-soft);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #06131c;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(56, 189, 248, 0.38);
+        }
+
+        .btn-outline {
+            background: rgba(16, 33, 46, 0.65);
+            color: var(--text);
+            border: 1px solid var(--border-hover);
+        }
+
+        .btn-outline:hover {
+            background: rgba(56, 189, 248, 0.14);
+            transform: translateY(-2px);
+        }
+
+        /* ===== SECTIONS ===== */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 76px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        .section-kicker {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.7rem, 3vw, 2.2rem);
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+            font-size: 0.96rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+        }
+
+        .card p, .card li {
+            color: var(--text-soft);
+            font-size: 0.94rem;
+        }
+
+        .card ol, .card ul {
+            padding-left: 20px;
+        }
+
+        .card li + li {
+            margin-top: 8px;
+        }
+
+        .owner-box {
+            background: rgba(9, 19, 27, 0.65);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .owner-box p {
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .owner-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ===== PRODUCT CARDS ===== */
+        .product-card {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-img-box {
+            position: relative;
+            background: #0c1822;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .product-img-box:hover .product-img {
+            transform: scale(1.04);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background: rgba(9, 19, 27, 0.8);
+            color: var(--text);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            pointer-events: none;
+        }
+
+        .product-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .spec-list {
+            margin: 10px 0 20px;
+            padding-left: 18px;
+        }
+
+        .spec-list li {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .price-tag {
+            margin-top: auto;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        /* ===== PROMO ===== */
+        .promo-box {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(56, 189, 248, 0.08));
+            border: 1px dashed var(--primary);
+            border-radius: 18px;
+            padding: 46px 24px;
+            text-align: center;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #06131c;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .promo-box h3 {
+            font-size: clamp(1.3rem, 3vw, 1.7rem);
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .promo-box p {
+            color: var(--text-soft);
+            margin-bottom: 22px;
+        }
+
+        /* ===== NEWS ===== */
+        .news-meta {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .news-summary {
+            color: var(--text-soft);
+            font-size: 0.92rem;
+            margin: 8px 0 18px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-form {
+            max-width: 620px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: #09131b;
+            color: var(--text);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+        }
+
+        .error-text {
+            color: var(--danger);
+            font-size: 0.82rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(74, 222, 128, 0.12);
+            color: var(--success);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            padding: 14px;
+            border-radius: 10px;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        /* ===== LIGHTBOX & MODAL ===== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 11, 16, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .overlay-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-hover);
+            background: rgba(16, 33, 46, 0.9);
+            color: #ffffff;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 14px;
+            border: 1px solid var(--border-hover);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-box {
+            background: var(--surface);
+            border: 1px solid var(--border-hover);
+            border-radius: 16px;
+            max-width: 760px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 28px;
+            position: relative;
+        }
+
+        .modal-box h3 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            padding-right: 36px;
+        }
+
+        .modal-close-inline {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #09131b;
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .modal-box ul {
+            padding-left: 18px;
+            margin: 14px 0 18px;
+        }
+
+        .modal-box li {
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+            color: var(--text-soft);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #060d13;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 36px 20px;
+            margin-top: 32px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        footer strong {
+            color: var(--primary);
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+                padding: 12px 18px;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 10px;
+                background: #0d1c27;
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                padding: 10px;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+            }
+
+            .dropdown-menu {
+                position: static;
+                display: flex;
+                box-shadow: none;
+                border: none;
+                border-left: 2px solid var(--primary);
+                border-radius: 0;
+                background: rgba(56, 189, 248, 0.06);
+                margin: 4px 0 4px 12px;
+                padding: 4px 0 4px 8px;
+            }
+
+            .hero {
+                min-height: 78vh;
+                padding: 120px 20px 64px;
+            }
+
+            .container {
+                padding: 56px 18px;
+            }
+
+            .contact-form {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="siteHeader">
+        <div class="nav-container">
+            <a href="#home" class="brand">
+                <img src="logo.jpeg" alt="Restech.Id" class="logo-img">
+                <div class="brand-text">
+                    <h1>Restech.Id</h1>
+                    <p>Inovasi dan Masa Depan</p>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li class="dropdown">
+                        <a href="#produk">Product &#9662;</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#thinkpad">ThinkPad X1 Carbon</a></li>
+                            <li><a href="#loq">Lenovo LOQ 15IRX9</a></li>
+                            <li><a href="#promo">Promo</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#news">News</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO (HOME) -->
+    <section id="home" class="hero">
+        <div class="hero-inner">
+            <span class="hero-badge">Edukasi • Gadget • Servis Profesional</span>
+            <h2>Solusi Teknologi &amp; Gadget <span>Untuk Masa Depan</span></h2>
+            <p>Ekosistem terpadu penyedia laptop dan HP berkualitas, edukasi teknologi kreatif, serta layanan perawatan dan servis laptop transparan.</p>
+            <div class="hero-actions">
+                <a href="#produk" class="btn btn-primary">Lihat Produk</a>
+                <a href="#contact" class="btn btn-outline">Konsultasi &amp; Servis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+        <div class="section-header">
+            <span class="section-kicker">Mengenal Kami</span>
+            <h2 class="section-title">About Us</h2>
+            <p class="section-subtitle">Hadir sebagai solusi satu pintu untuk kebutuhan perangkat, edukasi digital, dan perawatan gadget Anda.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card" id="profil-perusahaan">
+                <h3>Profil Perusahaan</h3>
+                <p>
+                    <strong>Restech.Id</strong> adalah ekosistem teknologi terpadu yang bergerak di bidang edukasi digital, penyediaan perangkat gadget (jual-beli HP dan laptop berkualitas), serta layanan jasa servis dan perawatan laptop profesional. Kami hadir tidak hanya untuk memberikan wawasan tren teknologi terkini bagi kreator, pelajar, dan profesional, tetapi juga menjadi solusi praktis satu pintu untuk kebutuhan perangkat keras dan pemeliharaan gadget yang andal dan terpercaya.
+                </p>
+            </div>
+
+            <div class="card" id="profil-pemilik">
+                <h3>Profil Pemilik</h3>
+                <div class="owner-box">
+                    <p><strong>Nama:</strong> Rendy Agus Prasetyo</p>
+                    <p><strong>NPM:</strong> 5260211064</p>
+                    <p><strong>Jabatan:</strong> Founders</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card" id="visi">
+                <h3>Visi</h3>
+                <ol>
+                    <li>Menjadi pusat informasi, edukasi teknologi kreatif, serta penyedia solusi perangkat dan layanan servis gadget terdepan yang melahirkan talenta inovatif dan masyarakat digital yang produktif.</li>
+                    <li>Menjadi mitra teknologi tepercaya dalam pemenuhan kebutuhan perangkat HP dan laptop serta pemeliharaan sistem yang berkelanjutan.</li>
+                </ol>
+            </div>
+
+            <div class="card" id="misi">
+                <h3>Misi</h3>
+                <ol>
+                    <li><strong>Penyedia Informasi Berkualitas:</strong> Menyajikan informasi, wawasan, dan tren teknologi kreatif yang akurat, terpercaya, dan mudah diakses oleh seluruh lapisan masyarakat.</li>
+                    <li><strong>Membangun Kolaborasi:</strong> Menciptakan komunitas digital yang inklusif bagi para kreator, inovator, dan pegiat teknologi untuk saling berbagi ilmu dan berkolaborasi.</li>
+                    <li><strong>Mendorong Produktivitas Inovatif:</strong> Membantu individu dan komunitas dalam mengoptimalkan pemanfaatan perangkat serta teknologi modern guna meningkatkan efisiensi dan karya yang bernilai tinggi.</li>
+                    <li><strong>Solusi Perangkat &amp; Layanan Servis Terpercaya:</strong> Menyediakan unit HP dan laptop pilihan yang teruji kualitasnya, didukung layanan jasa servis ringan hingga perawatan berkala (cleaning, repaste, instalasi sistem) secara transparan dan edukatif.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT -->
+    <section id="produk" class="container">
+        <div class="section-header">
+            <span class="section-kicker">Katalog Pilihan</span>
+            <h2 class="section-title">Product</h2>
+            <p class="section-subtitle">Unit laptop teruji untuk kebutuhan kerja mobile maupun performa tinggi. Klik gambar untuk memperbesar.</p>
+        </div>
+
+        <div class="grid-2">
+            <!-- PRODUK 1 -->
+            <div class="card product-card" id="thinkpad">
+                <div class="product-img-box js-lightbox-trigger" data-src="Lenovo ThinkPad X1 Carbon.png" data-alt="Lenovo Thinkpad X1 Carbon Gen 3">
+                    <img src="Lenovo ThinkPad X1 Carbon.png" alt="Lenovo Thinkpad X1 Carbon Gen 3" class="product-img">
+                    <span class="zoom-hint">Klik untuk perbesar</span>
+                </div>
+                <div class="product-body">
+                    <h3>Lenovo Thinkpad X1 Carbon Gen 3</h3>
+                    <ul class="spec-list">
+                        <li><strong>Prosesor:</strong> Intel Core Gen-5 Broadwell (i5-5200U / i5-5300U / i7-5500U / i7-5600U)</li>
+                        <li><strong>Grafis:</strong> Intel HD Graphics 5500</li>
+                        <li><strong>RAM:</strong> 4 GB / 8 GB / 16 GB DDR3L 1600 MHz (Onboard)</li>
+                        <li><strong>Penyimpanan:</strong> SSD M.2 512 GB</li>
+                        <li><strong>Layar:</strong> 14" FHD 1920×1080</li>
+                        <li><strong>Baterai:</strong> Internal 8-cell 50Wh (±6,9 jam)</li>
+                        <li><strong>Port:</strong> USB 3.0, HDMI, Mini DisplayPort, Lenovo OneLink</li>
+                    </ul>
+                    <div class="price-tag">Rp 3.699.999 – Rp 4.599.999</div>
+                </div>
+            </div>
+
+            <!-- PRODUK 2 -->
+            <div class="card product-card" id="loq">
+                <div class="product-img-box js-lightbox-trigger" data-src="LOQ.png" data-alt="Lenovo LOQ 15IRX9">
+                    <img src="LOQ.png" alt="Lenovo LOQ 15IRX9" class="product-img">
+                    <span class="zoom-hint">Klik untuk perbesar</span>
+                </div>
+                <div class="product-body">
+                    <h3>Lenovo LOQ 15IRX9</h3>
+                    <ul class="spec-list">
+                        <li><strong>Prosesor:</strong> Intel Core i5-12450HX / i5-13450HX (12th / 13th Gen)</li>
+                        <li><strong>Grafis:</strong> NVIDIA GeForce RTX 2050 / RTX 3050 6GB GDDR6</li>
+                        <li><strong>RAM:</strong> 8 GB / 16 GB DDR5 4800MHz (Upgradeable)</li>
+                        <li><strong>Penyimpanan:</strong> SSD NVMe PCIe Gen 4 512 GB</li>
+                        <li><strong>Layar:</strong> 15.6" FHD (1920×1080) IPS 144Hz 100% sRGB</li>
+                        <li><strong>Baterai:</strong> Internal 60Wh (Super Rapid Charge)</li>
+                        <li><strong>Port:</strong> USB-C (DisplayPort &amp; PD), 3x USB-A, HDMI 2.1, RJ45 LAN</li>
+                    </ul>
+                    <div class="price-tag">Rp 10.499.000 – Rp 12.299.000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO -->
+    <section id="promo" class="container">
+        <div class="promo-box">
+            <span class="promo-badge">PENAWARAN SPESIAL</span>
+            <h3>Voucher Diskon 15% Untuk Pembelian 2 Unit</h3>
+            <p>Dapatkan potongan harga langsung saat membeli 2 unit perangkat sekaligus di Restech.Id.</p>
+            <a href="#contact" class="btn btn-primary">Klaim Promo</a>
+        </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="container">
+        <div class="section-header">
+            <span class="section-kicker">Edukasi &amp; Komparasi</span>
+            <h2 class="section-title">News</h2>
+            <p class="section-subtitle">Ulasan teknis dan perbandingan gadget terbaru untuk membantu Anda memilih perangkat yang tepat.</p>
+        </div>
+
+        <div class="grid-2">
+            <!-- ARTIKEL 1 -->
+            <div class="card product-card">
+                <div class="product-img-box js-lightbox-trigger" data-src="Pertarungan iPhone 15 Pro vs Galaxy S24 Ultra.png" data-alt="iPhone 15 Pro vs Samsung Galaxy S24 Ultra">
+                    <img src="Pertarungan iPhone 15 Pro vs Galaxy S24 Ultra.png" alt="iPhone 15 Pro vs Samsung Galaxy S24 Ultra" class="product-img">
+                </div>
+                <div class="product-body">
+                    <span class="news-meta">05 Desember 2026 • Komparasi Flagship</span>
+                    <h3>iPhone 15 Pro vs Samsung Galaxy S24 Ultra</h3>
+                    <p class="news-summary">Dua flagship berbodi titanium yang menjadi standar kreator konten dan profesional. Mana yang lebih unggul untuk video, layar, dan daya tahan?</p>
+                    <button type="button" class="btn btn-outline js-article-btn" data-article="flagship" style="margin-top: auto;">Baca Perbandingan Lengkap</button>
+                </div>
+            </div>
+
+            <!-- ARTIKEL 2 -->
+            <div class="card product-card">
+                <div class="product-img-box js-lightbox-trigger" data-src="POCO F6 vs Galaxy A55 5G.png" data-alt="POCO F6 vs Samsung Galaxy A55 5G">
+                    <img src="POCO F6 vs Galaxy A55 5G.png" alt="POCO F6 vs Samsung Galaxy A55 5G" class="product-img">
+                </div>
+                <div class="product-body">
+                    <span class="news-meta">08 Desember 2026 • Komparasi Mid-Range</span>
+                    <h3>POCO F6 vs Samsung Galaxy A55 5G</h3>
+                    <p class="news-summary">Dua raja di kelas Rp 5 jutaan dengan karakter berbeda: performa gaming brutal Snapdragon 8s Gen 3 atau build metal IP67 dan update OS panjang?</p>
+                    <button type="button" class="btn btn-outline js-article-btn" data-article="midrange" style="margin-top: auto;">Baca Perbandingan Lengkap</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT US -->
+    <section id="contact" class="container">
+        <div class="section-header">
+            <span class="section-kicker">Hubungi Kami</span>
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Tanyakan stok unit, konsultasi servis laptop, atau klaim voucher promo melalui formulir di bawah ini.</p>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda">
+                <div class="error-text" id="errorNama">Nama lengkap wajib diisi.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Masukkan alamat email Anda">
+                <div class="error-text" id="errorEmail">Masukkan format email yang valid.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="pesan">Pesan</label>
+                <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pertanyaan atau kebutuhan Anda..."></textarea>
+                <div class="error-text" id="errorPesan">Pesan tidak boleh kosong.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
+
+            <div class="success-message" id="successMessage">
+                Terima kasih! Pesan Anda berhasil dicatat. Tim Restech.Id akan segera menghubungi Anda.
+            </div>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; <span id="tahun"></span> <strong>Restech.Id</strong> — Inovasi dan Masa Depan.</p>
+    </footer>
+
+    <!-- LIGHTBOX (CLICK TO OPEN) -->
+    <div id="imageLightbox" class="overlay" aria-hidden="true">
+        <button class="overlay-close" id="closeLightbox" aria-label="Tutup gambar">&times;</button>
+        <img id="lightboxImg" class="lightbox-img" src="" alt="Preview">
+    </div>
+
+    <!-- MODAL ARTIKEL NEWS -->
+    <div id="articleModal" class="overlay" aria-hidden="true">
+        <div class="modal-box">
+            <button class="modal-close-inline" id="closeModal" aria-label="Tutup artikel">&times;</button>
+            <span class="news-meta" id="modalMeta"></span>
+            <h3 id="modalTitle"></h3>
+            <p id="modalIntro" style="color: var(--text-soft); font-size: 0.94rem;"></p>
+            <ul id="modalList"></ul>
+            <div class="price-tag" id="modalConclusion" style="display: block; font-size: 0.92rem; line-height: 1.5;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Tahun otomatis
+        document.getElementById("tahun").textContent = new Date().getFullYear();
+
+        // Glassmorphism navbar saat scroll
+        const siteHeader = document.getElementById("siteHeader");
+        window.addEventListener("scroll", () => {
+            siteHeader.classList.toggle("scrolled", window.scrollY > 40);
+        });
+
+        // Menu mobile
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
+        menuToggle.addEventListener("click", () => {
+            mainNav.classList.toggle("active");
+        });
+        mainNav.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                if (window.innerWidth <= 768) mainNav.classList.remove("active");
+            });
+        });
+
+        // Lightbox (Click, Close Button, Backdrop, Esc)
+        const lightbox = document.getElementById("imageLightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const closeLightbox = document.getElementById("closeLightbox");
+
+        document.querySelectorAll(".js-lightbox-trigger").forEach(el => {
+            el.addEventListener("click", () => {
+                lightboxImg.src = el.dataset.src;
+                lightboxImg.alt = el.dataset.alt || "Preview";
+                lightbox.classList.add("active");
+                lightbox.setAttribute("aria-hidden", "false");
+            });
+        });
+
+        function hideLightbox() {
+            lightbox.classList.remove("active");
+            lightbox.setAttribute("aria-hidden", "true");
+        }
+        closeLightbox.addEventListener("click", hideLightbox);
+        lightbox.addEventListener("click", e => {
+            if (e.target === lightbox) hideLightbox();
+        });
+
+        // Data & Modal Artikel News
+        const articles = {
+            flagship: {
+                meta: "05 Desember 2026 • Komparasi Flagship",
+                title: "iPhone 15 Pro vs Samsung Galaxy S24 Ultra: Adu Spesifikasi Kreator & Produktivitas",
+                intro: "Dua perangkat flagship berbodi titanium yang menjadi standar kreator konten dan profesional. Berikut perbandingan teknis mendalam keduanya:",
+                specs: [
+                    "<strong>Chipset & Fabrikasi:</strong><br>• <em>iPhone 15 Pro:</em> Apple A17 Pro (3nm, 6-core CPU, Hardware Ray Tracing)<br>• <em>Galaxy S24 Ultra:</em> Snapdragon 8 Gen 3 for Galaxy (4nm, hingga 3.39 GHz, Adreno 750)",
+                    "<strong>Layar & Kecerahan:</strong><br>• <em>iPhone 15 Pro:</em> 6.1\" LTPO Super Retina XDR OLED (2556×1179), 120Hz, 2000 nits<br>• <em>Galaxy S24 Ultra:</em> 6.8\" Dynamic LTPO AMOLED 2X QHD+ (3120×1440), 120Hz, Anti-Reflektif, 2600 nits",
+                    "<strong>RAM & Penyimpanan:</strong><br>• <em>iPhone 15 Pro:</em> 8 GB LPDDR5 | NVMe 128 GB – 1 TB<br>• <em>Galaxy S24 Ultra:</em> 12 GB LPDDR5X | UFS 4.0 256 GB – 1 TB",
+                    "<strong>Kamera & Video:</strong><br>• <em>iPhone 15 Pro:</em> 48 MP + 12 MP Ultrawide + 12 MP Telephoto (3x) | Video 4K 60fps ProRes & Log<br>• <em>Galaxy S24 Ultra:</em> 200 MP + 50 MP Periscope (5x) + 10 MP (3x) + 12 MP Ultrawide | Video 8K 30fps & 4K 120fps",
+                    "<strong>Baterai & Charging:</strong><br>• <em>iPhone 15 Pro:</em> 3.274 mAh, USB-C 3.2 Gen 2 (10Gbps), Fast Charge 20W+, MagSafe 15W<br>• <em>Galaxy S24 Ultra:</em> 5.000 mAh, Super Fast Charging 45W, Wireless 15W",
+                    "<strong>Material & Fitur Ekstra:</strong><br>• <em>iPhone 15 Pro:</em> Titanium Grade 5 (187 g), IP68, Action Button, Face ID<br>• <em>Galaxy S24 Ultra:</em> Titanium Frame (232 g), IP68, S-Pen Terintegrasi, Samsung DeX, Galaxy AI"
+                ],
+                conclusion: "Kesimpulan: iPhone unggul di efisiensi video ProRes & ukuran ringkas; S24 Ultra unggul di layar QHD+, zoom 5x, baterai 5.000 mAh & S-Pen."
+            },
+            midrange: {
+                meta: "08 Desember 2026 • Komparasi Mid-Range",
+                title: "POCO F6 vs Samsung Galaxy A55 5G: Performa Raw Gaming vs Ketahanan Harian",
+                intro: "Dua raja di segmen harga Rp 5 jutaan dengan karakter bertolak belakang. Simak bedah spesifikasi lengkap sebelum membeli:",
+                specs: [
+                    "<strong>Chipset & Fabrikasi:</strong><br>• <em>POCO F6:</em> Snapdragon 8s Gen 3 (4nm, hingga 3.0 GHz, Adreno 735) + LiquidCool 4.0<br>• <em>Galaxy A55 5G:</em> Exynos 1480 (4nm, hingga 2.75 GHz, GPU Xclipse 530 AMD RDNA2)",
+                    "<strong>Layar & Proteksi:</strong><br>• <em>POCO F6:</em> 6.67\" Flow AMOLED 1.5K (2712×1220), 120Hz, Dolby Vision, Victus, 2400 nits<br>• <em>Galaxy A55 5G:</em> 6.6\" Super AMOLED FHD+ (2340×1080), 120Hz, Victus+, 1000 nits",
+                    "<strong>RAM & Penyimpanan:</strong><br>• <em>POCO F6:</em> 8/12 GB LPDDR5X | UFS 4.0 256/512 GB (Tanpa microSD)<br>• <em>Galaxy A55 5G:</em> 8/12 GB LPDDR5 | UFS 3.1 128/256 GB (microSD hingga 1 TB)",
+                    "<strong>Kamera & Video:</strong><br>• <em>POCO F6:</em> 50 MP Sony IMX882 OIS + 8 MP Ultrawide | Selfie 20 MP | 4K 60fps<br>• <em>Galaxy A55 5G:</em> 50 MP OIS + 12 MP Ultrawide + 5 MP Macro | Selfie 32 MP | Depan & Belakang 4K 30fps",
+                    "<strong>Baterai & Charging:</strong><br>• <em>POCO F6:</em> 5.000 mAh, 90W Turbo Charging (±35 menit, charger termasuk)<br>• <em>Galaxy A55 5G:</em> 5.000 mAh, 25W Fast Charging (±80 menit, charger terpisah)",
+                    "<strong>Build Quality & IP Rating:</strong><br>• <em>POCO F6:</em> Polikarbonat (179 g), IP64<br>• <em>Galaxy A55 5G:</em> Aluminium Metal & Kaca (213 g), IP67"
+                ],
+                conclusion: "Kesimpulan: POCO F6 menang telak di kecepatan chipset (UFS 4.0) & charging 90W; Galaxy A55 unggul di bodi metal IP67, kamera selfie 4K & update OS 4 tahun."
+            }
+        };
+
+        const articleModal = document.getElementById("articleModal");
+        const closeModal = document.getElementById("closeModal");
+
+        document.querySelectorAll(".js-article-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const data = articles[btn.dataset.article];
+                if (!data) return;
+                document.getElementById("modalMeta").textContent = data.meta;
+                document.getElementById("modalTitle").textContent = data.title;
+                document.getElementById("modalIntro").textContent = data.intro;
+                document.getElementById("modalList").innerHTML = data.specs.map(s => `<li>${s}</li>`).join("");
+                document.getElementById("modalConclusion").textContent = data.conclusion;
+                articleModal.classList.add("active");
+                articleModal.setAttribute("aria-hidden", "false");
+            });
+        });
+
+        function hideModal() {
+            articleModal.classList.remove("active");
+            articleModal.setAttribute("aria-hidden", "true");
+        }
+        closeModal.addEventListener("click", hideModal);
+        articleModal.addEventListener("click", e => {
+            if (e.target === articleModal) hideModal();
+        });
+
+        // Tutup lightbox/modal pakai tombol Escape
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+                hideLightbox();
+                hideModal();
+            }
+        });
+
+        // Validasi Form Contact Us
+        const contactForm = document.getElementById("contactForm");
+        const namaInput = document.getElementById("nama");
+        const emailInput = document.getElementById("email");
+        const pesanInput = document.getElementById("pesan");
+        const errorNama = document.getElementById("errorNama");
+        const errorEmail = document.getElementById("errorEmail");
+        const errorPesan = document.getElementById("errorPesan");
+        const successMessage = document.getElementById("successMessage");
+
+        contactForm.addEventListener("submit", event => {
+            event.preventDefault();
+            let isValid = true;
+
+            errorNama.style.display = "none";
+            errorEmail.style.display = "none";
+            errorPesan.style.display = "none";
+            successMessage.style.display = "none";
+
+            if (namaInput.value.trim() === "") {
+                errorNama.style.display = "block";
+                isValid = false;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+                errorEmail.style.display = "block";
+                isValid = false;
+            }
+            if (pesanInput.value.trim() === "") {
+                errorPesan.style.display = "block";
+                isValid = false;
+            }
+            if (isValid) {
+                const nomorWA = "6282324973821"; // Ganti dengan nomor WA kamu (pakai 62, tanpa + atau spasi)
+                const teks = `Halo Restech.Id,%0A%0ANama: ${encodeURIComponent(namaInput.value.trim())}%0AEmail: ${encodeURIComponent(emailInput.value.trim())}%0APesan: ${encodeURIComponent(pesanInput.value.trim())}`;
+                
+                window.open(`https://wa.me/${nomorWA}?text=${teks}`, "_blank");
+                successMessage.style.display = "block";
+                contactForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>
